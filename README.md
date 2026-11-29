@@ -1,6 +1,12 @@
-# Guide for Improving at Code Challenges
+# Overview
+
+This repo contains my solutions to daily code challenges. I'm a big believer in learning in public, and this is how I document my growth as a problem solver and engineer.
+
+If you've got a better approach, I'd love to hear it. Reach out to me directly or open a PR with a short note on why your solution works better.
 
 ## Resources
+
+[System Design Primer](https://github.com/donnemartin/system-design-primer)
 
 [Bitflips Leetcode Pattern Recognition Cheat Sheet](https://github.com/bitflipdev/guides/blob/main/Leetcode%20Pattern%20Recognition%20Guide.pdf)
 
