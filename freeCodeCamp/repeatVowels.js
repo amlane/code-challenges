@@ -33,6 +33,4 @@ function repeatVowels(str) {
   return result;
 }
 
-console.log(repeatVowels("hello world"));
-
 module.exports = repeatVowels;
