@@ -35,7 +35,7 @@ Adding up all the invalid IDs in this example produces 1227775554.
 What do you get if you add up all of the invalid IDs?
 */
 
-function sumOfInvalidIds(ids) {
+function sumOfInvalidIds_math(ids) {
   var idList = ids.split(",");
   let sum = 0;
 
@@ -53,6 +53,30 @@ function sumOfInvalidIds(ids) {
         if (num % multiplier === 0) {
           sum += num;
         }
+      }
+    }
+  });
+  return sum;
+}
+
+/*
+Below is my original approach before researching ways to mathematically find repeating numbers.
+*/
+
+function sumOfInvalidIds(ids) {
+  var idList = ids.split(",");
+  let sum = 0;
+
+  idList.forEach((range) => {
+    const [start, stop] = range.split("-").map(Number);
+
+    for (let num = start; num <= stop; num++) {
+      var str = String(num);
+      var maxLen = Math.floor(str.length / 2);
+      if (str.length % 2 !== 0) continue; // only even length numbers could repeat 2 times
+      // cut string in half and compare first half to last half
+      if (str.slice(0, maxLen) === str.slice(maxLen)) {
+        sum += num;
       }
     }
   });
