@@ -71,10 +71,10 @@ function sumOfInvalidIds(ids) {
     const [start, stop] = range.split("-").map(Number);
 
     for (let num = start; num <= stop; num++) {
+      if (num < 11) continue;
       var str = String(num);
+      if (str.length % 2 !== 0) continue;
       var maxLen = Math.floor(str.length / 2);
-      if (str.length % 2 !== 0) continue; // only even length numbers could repeat 2 times
-      // cut string in half and compare first half to last half
       if (str.slice(0, maxLen) === str.slice(maxLen)) {
         sum += num;
       }
