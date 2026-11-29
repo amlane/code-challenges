@@ -60,7 +60,7 @@ function sumOfInvalidIds_math(ids) {
 }
 
 /*
-Below is my original approach before researching ways to mathematically find repeating numbers.
+Below is my original approach before researching ways to mathematically find repeating numbers. It is less optimal than the approach above but I like to have both solutions to show my progress.
 */
 
 function sumOfInvalidIds(ids) {
