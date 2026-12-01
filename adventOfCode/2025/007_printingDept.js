@@ -86,8 +86,7 @@ function forkliftManager(diagram) {
   return total;
 }
 
-var lilTest = `
-..@@.@@@@.
+var lilTest = `..@@.@@@@.
 @@@.@.@.@@
 @@@@@.@.@@`;
 
@@ -113,4 +112,4 @@ try {
   console.error("Error reading file:", err);
 }
 
-console.log(forkliftManager(input));
+console.log(forkliftManager(test));
