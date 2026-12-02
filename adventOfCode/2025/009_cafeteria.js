@@ -86,7 +86,7 @@ function formatData(data) {
   let finalRangeList = [];
   for (let i = 0; i < cleanedRanges.length; i++) {
     let cand = cleanedRanges[i];
-    if (i < 0 && cand[0] <= cleanedRanges[i - 1][1]) {
+    if (i > 0 && cand[0] <= cleanedRanges[i - 1][1]) {
       finalRangeList[finalRangeList.length - 1][1] = Math.max(
         cleanedRanges[i][1],
         cleanedRanges[i - 1][1],
