@@ -38,13 +38,12 @@ Process the database file from the new inventory management system. How many of 
 */
 
 /*
-TO DO - optimize solution by using a binary search or holding the value of the last range index fresh was found and start there to reduce the number of passes needed but this is fine as a first pass solution.
+TO DO - investigate further optimizations/approaches for searching ranges
 
-BUG - input "test" reveals a bug where overlapping/merging id ranges isn't clean. It is producing the correct output since we break once we find a valid range so duplicates aren't logged but this should be corrected when time allows. 
+BUG (Fixed) - input "test" reveals a bug where overlapping/merging id ranges isn't clean. It is producing the correct output since we break once we find a valid range so duplicates aren't logged but this should be corrected when time allows. 
 */
 
 function freshCheck(idRanges, ingredients) {
-  console.log(idRanges, ingredients);
   let fresh = 0;
 
   let startingIndex = 0;
@@ -86,10 +85,10 @@ function formatData(data) {
   let finalRangeList = [];
   for (let i = 0; i < cleanedRanges.length; i++) {
     let cand = cleanedRanges[i];
-    if (i > 0 && cand[0] <= cleanedRanges[i - 1][1]) {
+    if (i > 0 && cand[0] <= finalRangeList[finalRangeList.length - 1][1]) {
       finalRangeList[finalRangeList.length - 1][1] = Math.max(
         cleanedRanges[i][1],
-        cleanedRanges[i - 1][1],
+        finalRangeList[finalRangeList.length - 1][1],
       );
     } else {
       finalRangeList.push(cand);

@@ -15,38 +15,28 @@ The ingredient IDs that these ranges consider to be fresh are 3, 4, 5, 10, 11, 1
 Process the database file again. How many ingredient IDs are considered to be fresh according to the fresh ingredient ID ranges?
 */
 
-function freshCheck(idRanges, ingredients) {
-  console.log(idRanges, ingredients);
-  let fresh = 0;
+/*
+if you subtract stop from start and then add the length of the list, you'll get the total range (if the ranges are clean and not duplicated)
 
-  let startingIndex = 0;
-  for (let i = 0; i < ingredients.length; i++) {
-    // ingredient
-    for (let j = startingIndex; j < idRanges.length; j++) {
-      if (
-        ingredients[i] >= idRanges[j][0] &&
-        ingredients[i] <= idRanges[j][1]
-      ) {
-        fresh++;
-        startingIndex = j;
-        break;
-      }
-    }
+First (incorrect) solution was: 353716783056995
+Second (correct) solution was:  353716783056994
+Just wanted to document the biggest "off-by-one" I've ever encountered. :D
+*/
+
+function freshCheck(idRanges) {
+  let num = 0;
+
+  for (let i = 0; i < idRanges.length; i++) {
+    num += idRanges[i][1] - idRanges[i][0];
   }
-  console.log(fresh);
-  return fresh;
+  var total = num + idRanges.length;
+  console.log(total);
+  return total;
 }
 
 function formatData(data) {
   var separateData = data.split("\n\n");
   let idRanges = separateData[0].split("\n");
-  let ingredients = separateData[1].split("\n");
-
-  let cleanedIngredients = ingredients
-    .map((ing) => {
-      return Number(ing);
-    })
-    .sort((a, b) => a - b);
 
   let cleanedRanges = idRanges
     .map((range) => {
@@ -58,22 +48,23 @@ function formatData(data) {
   let finalRangeList = [];
   for (let i = 0; i < cleanedRanges.length; i++) {
     let cand = cleanedRanges[i];
-    if (i > 0 && cand[0] <= cleanedRanges[i - 1][1]) {
+    if (i > 0 && cand[0] <= finalRangeList[finalRangeList.length - 1][1]) {
       finalRangeList[finalRangeList.length - 1][1] = Math.max(
         cleanedRanges[i][1],
-        cleanedRanges[i - 1][1],
+        finalRangeList[finalRangeList.length - 1][1],
       );
     } else {
       finalRangeList.push(cand);
     }
   }
 
-  freshCheck(finalRangeList, cleanedIngredients);
+  freshCheck(finalRangeList);
 }
 
 let littleInput = `3-5
 10-14
 10-14
+20-20
 16-20
 12-18
 11-12
@@ -103,4 +94,4 @@ try {
   console.error("Error reading file:", err);
 }
 
-console.log(formatData(littleInput));
+console.log(formatData(input));
