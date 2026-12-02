@@ -45,3 +45,54 @@ In this list, the three most common IDs are 76, 57, and 43. Surely, these are th
 
 Analyze your list of IDs. What do you get if you multiply together the three IDs which appear most often?
 */
+
+function multiplyThreeCommonIds(ids) {
+  let dict = {};
+  ids.split("\n").forEach((num) => {
+    num = Number(num);
+    if (num in dict) {
+      dict[num] += 1;
+    } else {
+      dict[num] = 0;
+    }
+  });
+  return Object.entries(dict)
+    .sort((a, b) => a[1] - b[1])
+    .slice(-3)
+    .reduce((acc, cur) => (acc *= cur[0]), 1);
+}
+
+var test = `57
+57
+55
+57
+76
+78
+57
+45
+43
+78
+43
+76
+43
+78
+57
+45
+57
+76
+43
+43
+76`;
+
+let input;
+
+const fs = require("fs");
+
+try {
+  const data = fs.readFileSync("dustyShed_input.txt", "utf8");
+  input = data;
+} catch (err) {
+  console.error("Error reading file:", err);
+}
+
+console.log(multiplyThreeCommonIds(input));
