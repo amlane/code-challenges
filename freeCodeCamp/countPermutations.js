@@ -8,7 +8,8 @@ If the string contains repeated characters, repeated arrangements should only be
 The string will contain only letters (A-Z, a-z).
 For example, given "abb", return 3 because there's three unique ways to arrange the letters: "abb", "bab", and "bba".
 
-To get permutations of a string without generating an actual list:
+To get permutations of a string without generating an actual list
+(Multinomial Coefficient)
 - find the factorial for the length of the string(n!)
 - find the product of the factorial for each characters frequency k1!, k2!, etc...
 - divide the first value by second value 
