@@ -28,9 +28,10 @@ What is the fewest number of instructions required to reprint the single giant b
 
 function reprintBarcodes(input) {
   const arr = input.split("\n");
+  console.log([arr.join("")]);
   let total = 0;
 
-  arr.forEach((str) => {
+  [arr.join("")].forEach((str) => {
     let p = 1;
     let knownChars = [...str.matchAll(/[A-Za-z]/g)];
     let found = false;
@@ -55,7 +56,7 @@ function reprintBarcodes(input) {
 }
 
 var test = `rro???g?g?????r???????g???yy?v?o???vb?g???y??v?or????r?o????????r??v?r`;
-console.log(reprintBarcodes(test));
+// console.log(reprintBarcodes(test));
 
 let input;
 
@@ -68,4 +69,4 @@ try {
   console.error("Error reading file:", err);
 }
 
-// console.log(reprintBarcodes(input));
+console.log(reprintBarcodes(input));
