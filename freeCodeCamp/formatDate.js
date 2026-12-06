@@ -43,6 +43,4 @@ function formatDate(dateString) {
   return `${year}-${month}-${day}`;
 }
 
-console.log(formatDate("Jamuary 1, 2000"));
-
 module.exports = formatDate;
