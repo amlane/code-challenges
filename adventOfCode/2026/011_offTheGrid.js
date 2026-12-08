@@ -31,7 +31,25 @@ Analyze the wire connections described in the instruction manual. What is the ID
 */
 
 function theresALight(instructions) {
-  return instructions;
+  let dict = {};
+  let link = (a, b) => (a in dict ? dict[a].add(b) : (dict[a] = new Set([b])));
+
+  instructions.split("\n").map((val) => {
+    const [id, neighbors] = val.split("-");
+    for (const n of neighbors.split(",")) {
+      (link(id, n), link(n, id));
+    }
+  });
+
+  while (Object.keys(dict).length > 1) {
+    let rings = Object.keys(dict).filter((key) => dict[key].size < 4);
+    for (const id of rings) {
+      for (const n of dict[id]) if (dict[id].has(n)) dict[n].delete(id);
+      delete dict[id];
+    }
+  }
+
+  return Object.keys(dict);
 }
 
 const test = `7-8
@@ -41,6 +59,32 @@ const test = `7-8
 9-2,4
 3-1
 8-3`;
+
+const test2 = `7-21
+15-18,12
+22-9,11
+1-16
+13-24,7
+6-25,19
+18-4
+9-17,2
+24-5,21
+14-3,6
+20-5
+11-2,13
+23-10,1
+3-22,25
+16-7,10
+5-12
+25-11,8
+4-7
+19-8,1
+12-21
+2-20,24
+10-4
+21-18
+8-13,16
+17-20`;
 
 let input;
 
@@ -53,4 +97,4 @@ try {
   console.error("Error reading file:", err);
 }
 
-console.log(theresALight(test));
+console.log(theresALight(input));
