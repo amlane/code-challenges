@@ -20,5 +20,5 @@ function mostFrequent(arr) {
     ? [...obj.entries()].sort((a, b) => b[1] - a[1])[0][0]
     : arr;
 }
-
+console.log(mostFrequent([]));
 module.exports = mostFrequent;
