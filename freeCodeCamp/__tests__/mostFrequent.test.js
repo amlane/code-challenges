@@ -17,5 +17,5 @@ test("mostFrequent([40, 20, 70, 30, 10, 40, 10, 50, 40, 60]) should return 40", 
 });
 
 test("mostFrequent([]) should return []", () => {
-  expect(mostFrequent([])).toBe([]);
+  expect(mostFrequent([])).toStrictEqual([]);
 });
