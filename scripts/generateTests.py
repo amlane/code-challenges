@@ -57,7 +57,7 @@ def main():
         expectFunc = io_list[0]
         to_be = io_list[1]
         jest_matcher = check_python_string_type(to_be)
-        test_template = f"""test('{test}', () => {{
+        test_template = f"""test(`{test}`, () => {{
     expect({expectFunc}).{jest_matcher}({to_be})
 }})"""
         file_contents += f"\n{test_template}\n"
